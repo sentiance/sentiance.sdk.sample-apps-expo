@@ -5,7 +5,7 @@ import {BoxProps} from './typings';
 
 //Box panel component takes inside view as props
 
-const Box: FC<BoxProps> = ({children}): JSX.Element => {
+const Box: FC<BoxProps> = ({children}): React.JSX.Element => {
   return <View style={styles.box}>{children}</View>;
 };
 

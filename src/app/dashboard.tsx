@@ -32,7 +32,7 @@ export default function DashboardScreen() {
 
   const refreshState = useCallback(async () => {
     const response = await checkPermissions();
-    setResponsePermission(response);
+    setResponsePermission(response as unknown as PermissionProps);
     SentianceCore.getInitState().then((state: SdkInitState) => {
       setInitState(state);
     });
@@ -47,7 +47,7 @@ export default function DashboardScreen() {
   useEffect(() => {
     const subscription = AppState.addEventListener('change', nextAppState => {
       if (
-        appState.current.match(/inactive|background/) &&
+        appState.current?.match(/inactive|background/) &&
         nextAppState === 'active'
       ) {
         refreshState();
@@ -55,6 +55,8 @@ export default function DashboardScreen() {
       appState.current = nextAppState;
     });
 
+    // State is only set after the awaited SDK calls resolve.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     refreshState();
 
     return () => {

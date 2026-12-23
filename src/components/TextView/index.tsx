@@ -10,7 +10,7 @@ import constants from '../../constants';
 
 // TextView component which takes title and status as props
 
-const TextView: FC<TextViewProps> = ({type, title, status}): JSX.Element => {
+const TextView: FC<TextViewProps> = ({type, title, status}): React.JSX.Element => {
   const statusText = () => {
     if (!status) {
       return (

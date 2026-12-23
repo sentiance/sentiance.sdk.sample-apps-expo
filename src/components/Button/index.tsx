@@ -5,7 +5,7 @@ import {ButtonProps} from './typings';
 
 //Button component takes inside text and on click event as props
 
-const Button: FC<ButtonProps> = ({text, onClick, type}): JSX.Element => {
+const Button: FC<ButtonProps> = ({text, onClick, type}): React.JSX.Element => {
   return type === 'hollow' ? (
     <TouchableOpacity onPress={onClick}>
       <View style={styles.buttonHollowView}>

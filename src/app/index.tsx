@@ -24,6 +24,8 @@ export default function InitializationScreen() {
   }, [router]);
 
   useEffect(() => {
+    // State is only set after the awaited SDK calls resolve.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     awaitInitialization();
   }, [awaitInitialization]);
 

@@ -5,7 +5,7 @@ import {BadgeProps} from './typings';
 
 //Badge panel component takes inside title, status and status description text as props
 
-const Badge: FC<BadgeProps> = ({title, status}): JSX.Element => {
+const Badge: FC<BadgeProps> = ({title, status}): React.JSX.Element => {
   const toCapitaliseText = (str: string) => {
     return str.charAt(0) + str.slice(1).toLowerCase();
   };

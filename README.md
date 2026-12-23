@@ -23,6 +23,16 @@ The SDK is initialized asynchronously, keeping app startup responsive.
 In an Expo app there is no native initialization code to write. The `@sentiance-react-native/core` config plugin (listed under `plugins` in `app.json`) takes care of it for you.
 The JavaScript layer never triggers initialization itself; it only awaits the result.
 
+## iOS: Swift Package Manager
+
+The Sentiance iOS SDK is distributed as a Swift package, which requires dynamic frameworks. This app enables them through [`expo-build-properties`](https://docs.expo.dev/versions/latest/sdk/build-properties/) in `app.json`:
+
+```json
+["expo-build-properties", { "ios": { "useFrameworks": "dynamic" } }]
+```
+
+That is all Expo SDK 58 and later need. On Expo SDK 54 to 57, see [iOS: Swift Package Manager](https://github.com/sentiance/react-native-sentiance/tree/main/packages/core#ios-swift-package-manager) for the additional settings.
+
 ## Prerequisites
 
 1. Request a developer account by [contacting Sentiance](mailto:support@sentiance.com).
@@ -30,7 +40,7 @@ The JavaScript layer never triggers initialization itself; it only awaits the re
 
 ## Setup
 
-1. Install [pnpm](https://pnpm.io) (v10.24.0 or later):
+1. Use a Node.js version that React Native 0.88 supports (22.13 or later, 24.3 or later, or 26 and up), and install [pnpm](https://pnpm.io) (v10.24.0 or later):
    ```bash
    npm install -g pnpm
    ```

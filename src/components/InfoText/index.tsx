@@ -7,7 +7,7 @@ import Clipboard from '@react-native-clipboard/clipboard';
 
 //Text component takes text, isCopied and title as props
 
-const InfoText: FC<TextProps> = ({text, title, isCopyable}): JSX.Element => {
+const InfoText: FC<TextProps> = ({text, title, isCopyable}): React.JSX.Element => {
   const copyToClipboard = (copiedText: string) => {
     Clipboard.setString(copiedText);
     Alert.alert('Copied to clipboard');

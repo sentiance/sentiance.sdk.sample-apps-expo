@@ -7,7 +7,7 @@ import {CollectingDataProps} from './typings';
 
 // Collecting data component
 
-const CollectingData: FC<CollectingDataProps> = ({status}): JSX.Element => {
+const CollectingData: FC<CollectingDataProps> = ({status}): React.JSX.Element => {
   return (
     <View>
       <Box>

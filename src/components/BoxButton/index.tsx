@@ -11,7 +11,7 @@ const BoxButton: FC<BoxButtonProps> = ({
   onPress,
   title,
   inactive,
-}): JSX.Element => {
+}): React.JSX.Element => {
   return (
     <TouchableOpacity
       style={styles.sdkBoxView}

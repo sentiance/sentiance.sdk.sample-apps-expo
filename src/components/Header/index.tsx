@@ -5,7 +5,7 @@ import {logo} from '../../assets';
 
 // Header component with sentiance logo
 
-const Header: FC = (): JSX.Element => {
+const Header: FC = (): React.JSX.Element => {
   return (
     <View style={styles.headerView}>
       <Image style={styles.imageView} source={logo} />
